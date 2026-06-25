@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Funcionario {
+  id           String   @id @default(uuid())
+  nome         String
+  cpf          String   @unique
+  deviceId     String?  @unique
+  cargo        String
+  
+  // Novos campos para Escala
+  tipoEscala   String   @default("5x2") // Ex: "4x2", "5x2", "6x1"
+  jornadaHoras Int      @default(8)     // Ex: 8 ou 12
+  
+  ehConfianca  Boolean  @default(false)
+  criadoEm     DateTime @default(now())
+  pontos       Ponto[]
+  ocorrencias  Ocorrencia[]
+}
+
+model Ponto {
+  id            String   @id @default(uuid())
+  dataHora      DateTime @default(now())
+  latitude      Float?
+  longitude     Float?
+  dispositivoId String
+  funcionarioId String
+  funcionario   Funcionario @relation(fields: [funcionarioId], references: [id])
+}
+
+model Ocorrencia {
+  id            String   @id @default(uuid())
+  data          DateTime @default(now())
+  tipo          String   // Ex: "DISPENSA", "ATESTADO", "FALTA_JUSTIFICADA"
+  motivo        String?  // Ex: "Impossibilitado por opção da empresa"
+  funcionarioId String
+  funcionario   Funcionario @relation(fields: [funcionarioId], references: [id])
+}

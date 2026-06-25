@@ -1,0 +1,20 @@
+### Criar um novo funcionário
+POST http://localhost:3333/funcionarios
+Content-Type: application/json
+
+{
+  "nome": "Seu Nome",
+  "cargo": "Desenvolvedor"
+}
+
+###
+### Bater o Ponto (Use o ID que você receberá acima)
+POST http://localhost:3333/bater-ponto
+Content-Type: application/json
+
+{
+  "funcionarioId": "COLE_O_ID_AQUI",
+  "deviceId": "CELULAR_DO_USUARIO_01",
+  "latitude": -23.5505,
+  "longitude": -46.6333
+}
